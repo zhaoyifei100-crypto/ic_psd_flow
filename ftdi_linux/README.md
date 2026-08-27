@@ -158,3 +158,33 @@ Two issues were found in the old FTDI v0.6 source:
 LibMPSSE remains available as a reference and comparison implementation. New
 application work should use `src/ftdi_bridge` so Windows/Linux behavior can be
 kept behind one project-owned C ABI.
+
+## Manual `ftdi_sio` unbind (D2XX device busy fix)
+
+After a device re-enumeration (unplug/replug or reboot), the kernel `ftdi_sio`
+driver claims all four FT4232H interfaces and exposes `/dev/ttyUSB0-3`. D2XX then
+fails to open the device with `ftdi_bridge_open_index: -1003 (FT_DEVICE_NOT_OPENED)`.
+
+Unbind the two MPSSE interfaces (A/B) from `ftdi_sio` so D2XX can open them,
+while keeping C/D on the serial driver:
+
+```bash
+# Verify the device first (adjust the 1-8 prefix to match your bus).
+ls /sys/bus/usb/drivers/ftdi_sio/ | grep 1-8
+
+# Unbind Channel B and Channel A.
+echo "1-8:1.0" | sudo tee /sys/bus/usb/drivers/ftdi_sio/unbind
+echo "1-8:1.1" | sudo tee /sys/bus/usb/drivers/ftdi_sio/unbind
+
+# Confirm only C/D (1-8:1.2, 1-8:1.3) remain bound and /dev/ttyUSB2/3 are left.
+ls /sys/bus/usb/drivers/ftdi_sio/ | grep 1-8
+ls /dev/ttyUSB*
+```
+
+This fix is transient — `ftdi_sio` reclaims A/B on the next re-enumeration. For a
+persistent fix, blacklist the module (only FTDI device on this host):
+
+```text
+# /etc/modprobe.d/ftdi-d2xx.conf
+blacklist ftdi_sio
+```
