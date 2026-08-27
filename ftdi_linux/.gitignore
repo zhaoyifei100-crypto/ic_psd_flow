@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+*.o
+*.log
+/src/ftdi_bridge/build/
