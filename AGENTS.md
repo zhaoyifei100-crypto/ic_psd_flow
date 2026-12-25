@@ -106,6 +106,10 @@ pytest -v --cov=ic_psd3/src/
 
 ## Git Safety Protocol
 
+When syncing `ftdi_linux` from GSE, exclude `ftdi_linux/writer/original/` from every commit.
+Keep the original Windows G-Writer executable, DLLs, debug symbols and companion files local.
+Check the staged file list before committing, even if the server tracks these files.
+
 When performing git operations, follow these safety rules:
 1. **No Destructive Commands**: Never run `push --force`, `hard reset`, or skip hooks unless explicitly asked.
 2. **Commit Message Style**: Follow the repository's commit message style (usually concise 1-2 sentences).

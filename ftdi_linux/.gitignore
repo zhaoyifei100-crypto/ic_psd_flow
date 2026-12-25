@@ -10,3 +10,4 @@ __pycache__/
 /library/pyftdi/
 # 构建产物（二进制，不入库）
 /build/linux_x86_64/
+/writer/original/
