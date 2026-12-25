@@ -3,3 +3,10 @@ __pycache__/
 *.o
 *.log
 /src/ftdi_bridge/build/
+# ---- gwriter port (2026-12-11) ----
+# 体积大的第三方上游参考源码/二进制：保留在磁盘，不纳入版本库
+/library/d2xx_1.4.35/
+/library/libMPSSE_0.6_source/
+/library/pyftdi/
+# 构建产物（二进制，不入库）
+/build/linux_x86_64/
