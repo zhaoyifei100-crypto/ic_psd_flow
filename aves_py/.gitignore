@@ -1,5 +1,10 @@
 *.zip
 .venv/
+.venv313/
+.pytest_cache/
+.DS_Store
+/tests/*_scripts.txt
+/tests/GSV6221_R1.xml
 __pycache__/
 *.egg-info/
 build/

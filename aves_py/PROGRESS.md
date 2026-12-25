@@ -1,5 +1,5 @@
-XML and mock field access verified with `python -m pytest` on GSE1K2. Hardware and GSV6221 pending.
+XML and mock field access verified with `python -m pytest` on GSV6221.
 
-CLI installed and tested on Python 3.13. Five script previews and the local GSE1002ES1
-preview passed. Two unresolved includes are reported in README. PyFtdi calls tested
+CLI installed and tested on Python 3.13. GSV6221 script preview and mock execution
+of the power-up section passed. PyFtdi calls tested
 with a stub controller. No physical adapter detected on this Mac.

@@ -8,8 +8,12 @@ version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = ["pyftdi"]
 
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6"]
+
 [project.scripts]
 aves = "aves.cli:main"
+aves-gui = "aves.gui:main"
 
 [tool.setuptools]
 packages = ["aves"]
