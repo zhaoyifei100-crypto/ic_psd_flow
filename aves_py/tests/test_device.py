@@ -4,6 +4,16 @@ from zipfile import ZipFile
 import pytest
 
 from aves.device import Device, Mock
+from aves.cli import FtdiBus
+from unittest.mock import Mock as Stub
+
+
+def test_ftdi(device):
+    controller = Stub()
+    controller.exchange.return_value = b"\xa5"
+    device.resolve("eth_bgr_pd", "CDR").write(FtdiBus(controller), 1)
+    controller.exchange.assert_called_once_with(88, b"\x09\x00", 1)
+    controller.write.assert_called_once_with(88, b"\x09\x00\xb5")
 
 
 @pytest.fixture
